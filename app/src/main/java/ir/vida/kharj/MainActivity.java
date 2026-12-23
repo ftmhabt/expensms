@@ -55,6 +55,10 @@ public class MainActivity extends Activity {
         if (!Settings.canDrawOverlays(this))
             button("اجازه‌ی باز شدن پنجره روی برنامه‌ها", v -> startActivity(new Intent(
                     Settings.ACTION_MANAGE_OVERLAY_PERMISSION, Uri.parse("package:" + getPackageName()))));
+        String listeners = Settings.Secure.getString(getContentResolver(), "enabled_notification_listeners");
+        if (listeners == null || !listeners.contains(getPackageName() + "/"))
+            button("اجازه‌ی خواندن اعلان پیامک‌ها", v -> startActivity(
+                    new Intent("android.settings.ACTION_NOTIFICATION_LISTENER_SETTINGS")));
         button("افزودن دستی", v -> startActivity(new Intent(this, AddActivity.class)));
 
         JSONArray a = Store.all(this);
